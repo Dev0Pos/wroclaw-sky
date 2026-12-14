@@ -13,7 +13,7 @@ RUN CGO_ENABLED=0 GOOS=linux go build -trimpath \
     -o /out/wroclaw-sky ./cmd/wroclaw-sky
 
 # Certs + empty /data for trails volume (scratch has no package manager / shell).
-FROM alpine:3.24 AS certs
+FROM alpine:3.25 AS certs
 RUN apk add --no-cache ca-certificates \
   && mkdir -p /data \
   && chown 65534:65534 /data
